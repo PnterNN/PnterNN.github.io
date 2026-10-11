@@ -117,7 +117,6 @@
                 if (entry.isIntersecting) {
                     // Trigger API fetches for stats
                     fetchGitHubStats();
-                    fetchWakaTimeStats();
                     observer.unobserve(entry.target);
                 }
             });
@@ -141,88 +140,6 @@
                 fill.style.width = fill.dataset.percent + '%';
             }, i * 80);
         });
-    }
-
-    // ═══════════════════════════════════
-    // WAKATIME API
-    // ═══════════════════════════════════
-    function fetchWakaTimeSkills() {
-        const grid = document.getElementById('skillsGrid');
-        if (!grid) return;
-
-        const url = 'https://wakatime.com/share/@PnterNN/a9dbca95-7cb4-47aa-9300-1e50e784370a.json';
-
-        fetch(url)
-            .then(res => res.json())
-            .then(data => {
-                const skills = data.data
-                    .map(lang => ({
-                        name: lang.name,
-                        percent: Math.round(lang.percent)
-                    }))
-                    .sort((a, b) => b.percent - a.percent)
-                    .slice(0, 8);
-
-                // Clear loading
-                grid.innerHTML = '';
-
-                // Render skills
-                skills.forEach(skill => {
-                    const item = document.createElement('div');
-                    item.className = 'skill-item reveal';
-                    item.innerHTML = `
-                        <div class="skill-header">
-                            <span class="skill-name">${skill.name}</span>
-                            <span class="skill-percent">${skill.percent}%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-fill" data-percent="${skill.percent}"></div>
-                        </div>
-                    `;
-                    grid.appendChild(item);
-                });
-
-                // Re-init reveal for new elements
-                initScrollReveal();
-            })
-            .catch(() => {
-                grid.innerHTML = `
-                    <div class="skills-loading">
-                        <p>Failed to load skill data.</p>
-                    </div>
-                `;
-            });
-    }
-
-    function fetchWakaTimeStats() {
-        const url = 'https://wakatime.com/share/@PnterNN/9c0aa61d-cae9-48b5-a2e1-f19618c5451d.json';
-
-        fetch(url)
-            .then(res => res.json())
-            .then(data => {
-                const grandTotal = data?.data?.grand_total || {};
-                const totalTime = grandTotal.human_readable_total_including_other_language || '—';
-                const dailyAvg = grandTotal.human_readable_daily_average_including_other_language || '—';
-
-                // Clean up time strings
-                const cleanTime = (str) => {
-                    if (!str || str === '—') return '—';
-                    return str
-                        .replace(/hours?/gi, 'h')
-                        .replace(/hrs?/gi, 'h')
-                        .replace(/\d+\s*mins?/gi, '')
-                        .trim();
-                };
-
-                const codingTimeEl = document.getElementById('statCodingTime');
-                const dailyAvgEl = document.getElementById('statDailyAvg');
-
-                if (codingTimeEl) codingTimeEl.textContent = cleanTime(totalTime);
-                if (dailyAvgEl) dailyAvgEl.textContent = cleanTime(dailyAvg);
-            })
-            .catch(() => {
-                // Silent fail
-            });
     }
 
     // ═══════════════════════════════════
@@ -411,6 +328,5 @@
         initSmoothScroll();
         initStatCounters();
         initTiltEffect();
-        fetchWakaTimeSkills();
     });
 })();
