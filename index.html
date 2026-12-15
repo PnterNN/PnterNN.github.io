@@ -1,447 +1,195 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="tr" id="top">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kubilay Baltaoğlu | Software Engineer</title>
-    <meta name="description"
-        content="Kubilay Baltaoğlu - Software Engineer. .NET Developer at Stellar Teknoloji. Full-stack developer specializing in C#, Java, Python and modern web technologies.">
-    <meta property="og:title" content="Kubilay Baltaoğlu | Portfolio">
-    <meta property="og:description" content="Software Engineer & .NET Developer">
-    <meta property="og:type" content="website">
-    <meta name="theme-color" content="#0a0a0a">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubilay Baltaoğlu — Yazılım Mühendisi</title>
+  <meta name="description" content="İstanbul’da yazılım mühendisi olarak çalışan Kubilay Baltaoğlu’nun .NET, endüstriyel otomasyon ve gerçek zamanlı sistemler alanındaki deneyimi ve projeleri.">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" href="assets/kb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
-
 <body>
-
-    <!-- ══════════ AMBIENT LAYERS ══════════ -->
-    <div class="film-grain" aria-hidden="true"></div>
-    <div class="vignette" aria-hidden="true"></div>
-    <canvas id="smoke-canvas" aria-hidden="true"></canvas>
-
-    <!-- ══════════ CINEMATIC INTRO ══════════ -->
-    <div id="intro-overlay" aria-hidden="true">
-        <div class="bullet-tracer"></div>
-        <div class="intro-content">
-            <div class="intro-line intro-line--left"></div>
-            <p class="intro-quote">"Tarih yalnızca mutsuzları yazar."</p>
-            <div class="intro-line intro-line--right"></div>
-        </div>
-        <span class="intro-skip">Skip <i class="fa-solid fa-angles-right"></i></span>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="email" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main" data-en="Skip to content">İçeriğe geç</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Kubilay Baltaoğlu">KB<span>.</span></a>
+      <nav id="navigation">
+        <a href="#experience" data-en="Experience">Deneyim</a>
+        <a href="#projects" data-en="Projects">Projeler</a>
+        <a href="#about" data-en="About">Hakkımda</a>
+        <a href="#contact" data-en="Contact">İletişim</a>
+      </nav>
+      <div class="tools">
+        <button lang="tr" data-lang="tr" aria-label="Türkçe" aria-pressed="true">TR</button>
+        <span aria-hidden="true">/</span>
+        <button lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+        <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menü">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
+      </div>
     </div>
-
-    <!-- ══════════ SIDE NAVIGATION ══════════ -->
-    <nav class="side-nav" id="sideNav" aria-label="Section Navigation">
-        <a href="#hero" class="nav-dot active" data-section="hero"><span class="nav-label">Home</span></a>
-        <a href="#about" class="nav-dot" data-section="about"><span class="nav-label">About</span></a>
-        <a href="#skills" class="nav-dot" data-section="skills"><span class="nav-label">Skills</span></a>
-        <a href="#experience" class="nav-dot" data-section="experience"><span class="nav-label">Experience</span></a>
-        <a href="#projects" class="nav-dot" data-section="projects"><span class="nav-label">Projects</span></a>
-        <a href="#stats" class="nav-dot" data-section="stats"><span class="nav-label">Stats</span></a>
-        <a href="#contact" class="nav-dot" data-section="contact"><span class="nav-label">Contact</span></a>
-    </nav>
-
-    <!-- ══════════════════════════════════════ -->
-    <!--              HERO SECTION             -->
-    <!-- ══════════════════════════════════════ -->
-    <section id="hero" class="section hero-section">
-        <div class="hero-content">
-            <p class="hero-motto">"Tarih yalnızca mutsuzları yazar."</p>
-            <div class="hero-divider"><span class="divider-diamond">◆</span></div>
-            <h1 class="hero-name">KUBILAY<br><span>BALTAOĞLU</span></h1>
-            <p class="hero-title">Software Engineer</p>
-            <div class="hero-social">
-                <a href="https://github.com/PnterNN" target="_blank" rel="noreferrer" aria-label="GitHub"><i
-                        class="fa-brands fa-github"></i></a>
-                <a href="https://twitter.com/PntherNN" target="_blank" rel="noreferrer" aria-label="Twitter"><i
-                        class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://www.linkedin.com/in/kubilay-baltao%C4%9Flu-a16a40276/" target="_blank" rel="noreferrer"
-                    aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://medium.com/@kubilaybaltaoglu" target="_blank" rel="noreferrer" aria-label="Medium"><i
-                        class="fa-brands fa-medium"></i></a>
-            </div>
-            <a href="#about" class="scroll-indicator" aria-label="Scroll down">
-                <span class="scroll-text">Explore</span>
-                <i class="fa-solid fa-chevron-down scroll-arrow"></i>
-            </a>
+  </header>
+  <main id="main">
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="location mono">
+          <i class="dot"></i><span data-en="ISTANBUL, TR">İSTANBUL, TR</span>
+          <span class="slash">/</span><time id="clock">UTC+3</time>
         </div>
+        <h1>Kubilay<br>Baltaoğlu<span>.</span></h1>
+        <p class="role">
+          <svg class="icon" viewBox="0 0 32 24" aria-hidden="true"><path d="m8 5-7 7 7 7M20 1l-8 22M24 5l7 7-7 7"/></svg>
+          <span data-en="Software Engineer">Yazılım Mühendisi</span>
+        </p>
+        <p class="summary"><span data-en="At "></span><strong>Stellar Teknoloji</strong><span data-en=", I build automation software for fuel stations using C# and .NET.">’de C# ve .NET ile akaryakıt istasyonları için otomasyon yazılımları geliştiriyorum.</span></p>
+        <div class="social">
+          <a href="https://github.com/PnterNN" target="_blank" rel="noopener noreferrer"><img src="assets/icons/github.svg" alt="">GitHub<svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.linkedin.com/in/kubilaybaltaoglu" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.svg" alt="">LinkedIn<svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="mailto:kubilaybaltaoglu@gmail.com"><svg class="icon" aria-hidden="true"><use href="#email"/></svg><span data-en="Email">E-posta</span><svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="photo">
+          <img src="assets/kubilay.webp" alt="Kubilay Baltaoğlu" width="1254" height="1254" fetchpriority="high">
+        </div>
+        <i class="mark"></i><i class="mark"></i><i class="mark"></i><i class="mark"></i>
+      </div>
+    </div>
+    <div class="strip">
+      <ul class="wrap stack">
+        <li><img src="assets/icons/csharp.svg" alt="">C#</li>
+        <li><img src="assets/icons/dotnetcore.svg" alt="">.NET Core</li>
+        <li><img src="assets/icons/microsoftsqlserver.svg" alt="">SQL Server</li>
+        <li><img src="assets/icons/redis.svg" alt="">Redis</li>
+        <li><img src="assets/icons/docker.svg" alt="">Docker</li>
+        <li><img src="assets/icons/java.svg" alt="">Java</li>
+        <li><img src="assets/icons/cplusplus.svg" alt="">C++</li>
+        <li><img src="assets/icons/mongodb.svg" alt="">MongoDB</li>
+        <li><img src="assets/icons/react.svg" alt="">React</li>
+      </ul>
+    </div>
+    <section id="experience" class="wrap block">
+      <h2><small>01</small><span data-en="Experience">Deneyim</span></h2>
+      <div class="jobs">
+        <article>
+          <div class="row">
+            <h3><a href="https://stellarteknoloji.com/" target="_blank" rel="noopener noreferrer">Stellar Teknoloji <svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+            <span class="mono"><i class="dot"></i><span data-en="June 2024 – Present">Haziran 2024 – Devam ediyor</span></span>
+          </div>
+          <p class="position" data-en=".NET Developer">.NET Geliştiricisi</p>
+          <p data-en="I develop backend services that exchange data with fuel station equipment in real time. I also design REST APIs that give station management applications access to that data.">Sahadaki cihazlarla gerçek zamanlı veri alışverişi yapan servisler geliştiriyorum. İstasyon yönetim uygulamalarının bu verilere erişmesi için REST API’leri tasarlıyorum.</p>
+          <div class="tags">C# · ASP.NET Core · REST API</div>
+        </article>
+        <article>
+          <div class="row"><h3 data-en="Independent projects">Bağımsız projeler</h3><span class="mono" data-en="May 2020 – January 2023">Mayıs 2020 – Ocak 2023</span></div>
+          <p class="position" data-en="Freelance Game Developer">Serbest Oyun Geliştiricisi</p>
+          <p data-en="I built custom Java plugins and game modes for multiplayer Minecraft servers, adapting gameplay and server rules to each community’s needs.">Çok oyunculu Minecraft sunucuları için Java ile eklentiler ve oyun modları geliştirdim. Her sunucunun kurallarına göre oyun mekaniklerini ve oyuncu etkileşimlerini özelleştirdim.</p>
+          <div class="tags">Java · Minecraft</div>
+        </article>
+      </div>
     </section>
-
-    <!-- ══════════════════════════════════════ -->
-    <!--             ABOUT SECTION             -->
-    <!-- ══════════════════════════════════════ -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">01</span>
-                <h2 class="section-title">About Me</h2>
-                <div class="title-line"></div>
-            </div>
-            <div class="about-grid">
-                <div class="about-image reveal">
-                    <div class="image-frame">
-                        <img src="assets/img/hero.jpg" alt="Kubilay Baltaoğlu" loading="lazy">
-                        <div class="image-overlay"></div>
-                    </div>
-                </div>
-                <div class="about-content reveal">
-                    <p class="about-text">
-                        In this business, you need someone who knows how to pull the strings. I'm a Software Engineer
-                        specializing in full-stack operations and automation solutions that never miss their mark.
-                        Currently making my bones with a degree in Software Engineering at Dogus University, while
-                        operating as a <strong>.NET Developer</strong> for the <strong>Stellar Teknoloji</strong>
-                        family, ensuring the fuel industry runs... smoothly.
-                    </p>
-                    <p class="about-text">
-                        My arsenal? C#, Java, Python, and modern web technologies like React, HTML, CSS, and JavaScript.
-                        My path from the game development underworld to enterprise-level operations taught me one thing:
-                        always have a versatile approach to problem-solving, and never stop learning the game.
-                    </p>
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <span class="info-label">Name</span>
-                            <span class="info-value">Kubilay Baltaoğlu</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Age</span>
-                            <span class="info-value" id="ageValue">—</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Location</span>
-                            <span class="info-value">Istanbul, Turkey</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Email</span>
-                            <span class="info-value">kubilaybaltaoglu@gmail.com</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Languages</span>
-                            <span class="info-value">Turkish, English</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-label">Freelance</span>
-                            <span class="info-value status-available">Available</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="projects" class="wrap block">
+      <div class="project-title">
+        <h2><small>02</small><span data-en="Projects">Projeler</span></h2>
+        <a class="more" href="https://github.com/PnterNN?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-en="More on GitHub">GitHub’daki diğer projeler</span> <svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="projects">
+        <a class="project" href="https://nova.stellarteknoloji.com/" target="_blank" rel="noopener noreferrer">
+          <svg class="illustration" viewBox="0 0 128 86" aria-hidden="true">
+            <path d="M31 70h49m-43 0V20q0-4 4-4h29q4 0 4 4v50M44 24h23v14H44ZM74 45h5q4 0 4 4v8a6 6 0 0 0 12 0V32l-12-12M95 32v8a8 8 0 0 1-8-8v-8"/>
+            <path class="ink" d="M55 45c0 0-6 7-6 11a6 6 0 1 0 12 0c0-4-6-11-6-11Z" fill="var(--accent)"/>
+          </svg>
+          <div><h3>Nova</h3>
+            <p data-en="At Stellar Teknoloji, we built Nova to help fuel station operators manage pumps, monitor tank levels and track sales in real time. Shift reports let managers reconcile sales and payments for each cashier.">Stellar Teknoloji’de geliştirdiğimiz Nova ile istasyon ekipleri pompaları yönetiyor, tank seviyelerini ve satışları anlık olarak izliyor. Vardiya raporları, yöneticilerin her kasiyerin satış ve tahsilat kayıtlarını karşılaştırmasını sağlıyor.</p>
+            <span class="product-link" data-en="Explore Nova’s features">Nova’nın özelliklerini inceleyin</span>
+          </div><svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="project" href="https://github.com/DOU-SEProjects/GiysiGO" target="_blank" rel="noopener noreferrer">
+          <svg class="illustration" viewBox="0 0 128 86" aria-hidden="true">
+            <path d="M64 38 25 59Q20 63 27 63H101Q108 63 103 59L64 38Z"/>
+            <path class="ink" d="M55 26a9 9 0 1 1 13 8q-4 2-4 4M91 19v14M84 26h14M100 32v8m-4-4h8"/>
+          </svg>
+          <div><h3>GiysiGO</h3>
+            <p data-en="Our team is building a platform for managing dry cleaning orders from quote to delivery. I’m responsible for authentication and access control. I also added a map for selecting addresses in the mobile app and implemented shared sessions across browser tabs in the store dashboard.">Kuru temizleme siparişlerini tekliften teslimata kadar yöneten bir platform geliştiriyoruz. Ekipte kimlik doğrulama ve yetkilendirmeden sorumluyum. Mobil uygulamaya haritadan adres seçimi ekledim ve mağaza panelinde oturumun sekmeler arasında korunmasını sağladım.</p>
+            <div class="tags">ASP.NET Core · Dapper · SQL Server · Flutter</div>
+          </div><svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="project" href="https://github.com/PnterNN/Naber-ChatApp" target="_blank" rel="noopener noreferrer">
+          <svg class="illustration" viewBox="0 0 128 86" aria-hidden="true">
+            <path d="M23 17h59v35H44l-13 11V52h-8ZM34 29h36M34 37h19"/>
+            <path class="ink" fill="var(--paper)" d="M58 40h47v25h-8v10L86 65H58Z"/>
+            <path class="ink" stroke-width="4" d="M70 53h3m7 0h3m7 0h3"/>
+          </svg>
+          <div><h3>Naber</h3>
+            <p data-en="Our team built a real-time messaging app with a WPF desktop client and a Java mobile client. Both connect to the same C# server over TCP for direct and group conversations.">Ekibimizle masaüstü ve mobil cihazlar için bir anlık mesajlaşma uygulaması geliştirdik. Bire bir ve grup sohbetleri için her iki uygulama da TCP üzerinden C# ile yazılmış ortak bir sunucuya bağlanıyor.</p>
+            <div class="tags">C# · .NET · WPF · Java · TCP</div>
+          </div><svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="project" href="https://github.com/PnterNN/Solar-System-OpenGL" target="_blank" rel="noopener noreferrer">
+          <svg class="illustration" viewBox="0 0 128 86" aria-hidden="true">
+            <g transform="rotate(-24 64 43)">
+              <ellipse cx="64" cy="43" rx="48" ry="17"/><ellipse cx="64" cy="43" rx="33" ry="11"/>
+              <circle class="ink" fill="var(--accent)" cx="64" cy="43" r="7"/>
+              <circle cx="106" cy="51" r="5" fill="var(--paper)"/>
+              <circle cx="31" cy="43" r="3" fill="currentColor"/>
+            </g>
+          </svg>
+          <div><h3>Solar System</h3>
+            <p data-en="I built a 3D simulation of a planet and its moon in C++ and OpenGL. Camera controls let viewers follow both orbits from different angles and watch a meteor strike the planet.">C++ ve OpenGL ile bir gezegenin ve uydusunun yörünge hareketlerini üç boyutlu olarak modelledim. Etkileşimli kamera sayesinde her iki yörüngeyi ve bir meteorun gezegene çarpma anını farklı açılardan izlemek mümkün.</p>
+            <div class="tags">C++ · OpenGL · GLUT</div>
+          </div><svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
     </section>
-
-    <!-- ══════════════════════════════════════ -->
-    <!--          EXPERIENCE SECTION           -->
-    <!-- ══════════════════════════════════════ -->
-    <section id="experience" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">03</span>
-                <h2 class="section-title">The Ledger</h2>
-                <div class="title-line"></div>
-            </div>
-            <div class="timeline-grid">
-                <!-- Experience Column -->
-                <div class="timeline-col">
-                    <h3 class="timeline-heading reveal"><i class="fa-solid fa-briefcase"></i> Field Operations</h3>
-                    <div class="timeline">
-                        <div class="timeline-item reveal">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-card">
-                                <span class="timeline-date">June 2024 — Present</span>
-                                <h4 class="timeline-role">.NET Developer</h4>
-                                <p class="timeline-company">Stellar Teknoloji Syndicate</p>
-                                <p class="timeline-desc">Engineering automation software to keep the fuel industry
-                                    tightly managed and running smoothly.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item reveal">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-card">
-                                <span class="timeline-date">May 2020 — Jan 2023</span>
-                                <h4 class="timeline-role">Game Developer</h4>
-                                <p class="timeline-company">Freelance</p>
-                                <p class="timeline-desc">Mastered Java by supplying the gaming underworld with custom
-                                    modifications and black-market plugins.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Education Column -->
-                <div class="timeline-col">
-                    <h3 class="timeline-heading reveal"><i class="fa-solid fa-graduation-cap"></i> Training Grounds</h3>
-                    <div class="timeline">
-                        <div class="timeline-item reveal">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-card">
-                                <span class="timeline-date">2025 — Present</span>
-                                <h4 class="timeline-role">Bachelor's Degree</h4>
-                                <p class="timeline-company">Dogus University</p>
-                                <p class="timeline-desc">Sharpening my tools and learning the high-level architecture of
-                                    the trade.</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item reveal">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-card">
-                                <span class="timeline-date">2024</span>
-                                <h4 class="timeline-role">Associate Degree</h4>
-                                <p class="timeline-company">Istanbul Commerce University</p>
-                                <p class="timeline-desc">Earned my stripes in the fundamentals of code and programming.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="timeline-item reveal">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-card">
-                                <span class="timeline-date">2022</span>
-                                <h4 class="timeline-role">High School</h4>
-                                <p class="timeline-company">Kartal Final</p>
-                                <p class="timeline-desc">First steps into the business. Learned how to survive.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="about" class="wrap block">
+      <h2><small>03</small><span data-en="About">Hakkımda</span></h2>
+      <div class="about">
+        <p data-en="I started out writing Java plugins for multiplayer games. Working with simultaneous player actions sparked my interest in real-time systems. Today I apply that experience to industrial automation.">Yazılıma çok oyunculu oyunlar için Java eklentileri yazarak başladım. Oyunculardan aynı anda gelen komutları işlemek, gerçek zamanlı sistemlere ilgimi artırdı. Bugün bu deneyimi endüstriyel otomasyon projelerinde kullanıyorum.</p>
+        <p data-en="I live in Istanbul and study software engineering at Doğuş University alongside my work at Stellar Teknoloji. My main interests are distributed systems and software architecture.">İstanbul’da yaşıyorum. Stellar Teknoloji’deki görevimin yanı sıra Doğuş Üniversitesinde Yazılım Mühendisliği eğitimi alıyorum. Özellikle dağıtık sistemler ve yazılım mimarisiyle ilgileniyorum.</p>
+        <h3 data-en="Education">Eğitim</h3>
+        <div class="row"><span data-en="Doğuş University · BSc in Software Engineering">Doğuş Üniversitesi · Yazılım Mühendisliği, Lisans</span><span class="mono" data-en="2025 – Present">2025 – Devam ediyor</span></div>
+        <div class="row"><span data-en="Istanbul Commerce University · Associate degree">İstanbul Ticaret Üniversitesi · Ön Lisans</span><span class="mono">2024</span></div>
+        <h3 data-en="Technologies I use">Kullandığım teknolojiler</h3>
+        <dl>
+          <dt>Backend</dt><dd>C#, .NET, ASP.NET Core, REST API, Java, Python</dd>
+          <dt data-en="Data storage">Veri yönetimi</dt><dd>SQL Server, MongoDB, MySQL, Redis, Dapper</dd>
+          <dt data-en="Infrastructure &amp; monitoring">Altyapı ve izleme</dt><dd>Docker, Prometheus, Serilog</dd>
+          <dt data-en="Client apps">Arayüz geliştirme</dt><dd>React, JavaScript, WPF, Flutter</dd>
+          <dt data-en="Games &amp; graphics">Oyun ve grafik</dt><dd>C++, OpenGL, Java</dd>
+        </dl>
+      </div>
     </section>
-
-    <!-- ══════════════════════════════════════ -->
-    <!--           PROJECTS SECTION            -->
-    <!-- ══════════════════════════════════════ -->
-    <section id="projects" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">04</span>
-                <h2 class="section-title">Operations</h2>
-                <div class="title-line"></div>
-            </div>
-            <div class="project-filters reveal">
-                <button class="filter-btn active" data-filter="all">All Contracts</button>
-                <button class="filter-btn" data-filter="work">Syndicate Work</button>
-                <button class="filter-btn" data-filter="personal">Side Hustles</button>
-            </div>
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card reveal" data-category="work">
-                    <div class="project-visual" style="--accent: #c9a84c;">
-                        <i class="fa-solid fa-gas-pump project-icon"></i>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-name">Operation: Fuel Flow</h3>
-                        <p class="project-desc">High-level automation system securing the syndicate's control over the
-                            fuel industry.</p>
-                        <div class="project-tags">
-                            <span>C#</span><span>JavaScript</span><span>Java</span>
-                        </div>
-                        <a href="https://stellarteknoloji.com/" target="_blank" rel="noreferrer" class="project-link">
-                            <span>View Intel</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="project-card reveal" data-category="work">
-                    <div class="project-visual" style="--accent: #8b5e3c;">
-                        <i class="fa-solid fa-photo-film project-icon"></i>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-name">Operation: Front Media</h3>
-                        <p class="project-desc">Covert multimedia application streamlining and masking our fuel industry
-                            operations.</p>
-                        <div class="project-tags">
-                            <span>C#</span><span>JavaScript</span><span>Java</span>
-                        </div>
-                        <a href="https://stellarteknoloji.com/" target="_blank" rel="noreferrer" class="project-link">
-                            <span>View Intel</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                        </a>
-                    </div>
-                </div>
-                <!-- Project 3 -->
-                <div class="project-card reveal" data-category="personal">
-                    <div class="project-visual" style="--accent: #4a7c8b;">
-                        <i class="fa-solid fa-comments project-icon"></i>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-name">Naber — Encrypted Comms</h3>
-                        <p class="project-desc">A secure, real-time desktop communication channel for untraceable
-                            exchanges.</p>
-                        <div class="project-tags">
-                            <span>C#</span><span>.NET</span><span>MVVM</span>
-                        </div>
-                        <a href="https://github.com/PnterNN/Naber-ChatApp" target="_blank" rel="noreferrer"
-                            class="project-link">
-                            <span>The Vault</span> <i class="fa-brands fa-github"></i>
-                        </a>
-                    </div>
-                </div>
-                <!-- Project 4 -->
-                <div class="project-card reveal" data-category="personal">
-                    <div class="project-visual" style="--accent: #6b4a8b;">
-                        <i class="fa-solid fa-futbol project-icon"></i>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-name">Bola V2 — 3D Simulator</h3>
-                        <p class="project-desc">An underground 3D simulation built from scratch to run the numbers.</p>
-                        <div class="project-tags">
-                            <span>C++</span><span>OpenGL</span>
-                        </div>
-                        <a href="https://github.com/PnterNN/Football-Game-OpenGL" target="_blank" rel="noreferrer"
-                            class="project-link">
-                            <span>The Vault</span> <i class="fa-brands fa-github"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <section id="contact" class="wrap block">
+      <h2><small>04</small><span data-en="Contact">İletişim</span></h2>
+      <div>
+        <p class="contact-note" data-en="Feel free to email me about job opportunities, collaborations or questions about my work.">İş teklifleri, iş birliği önerileri ve projelerimle ilgili sorularınız için bana e-posta gönderebilirsiniz.</p>
+        <div class="address">
+          <a href="mailto:kubilaybaltaoglu@gmail.com" id="address">kubilaybaltaoglu@gmail.com</a>
+          <button id="copy" aria-label="E-posta adresini kopyala">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+          </button>
+          <span id="feedback" role="status"></span>
         </div>
+        <div class="social">
+          <a href="https://github.com/PnterNN" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.linkedin.com/in/kubilaybaltaoglu" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://medium.com/@kubilaybaltaoglu" target="_blank" rel="noopener noreferrer">Medium<svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://twitter.com/PntherNN" target="_blank" rel="noopener noreferrer">X<svg class="icon outbound" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
     </section>
-
-    <!-- ══════════════════════════════════════ -->
-    <!--            STATS SECTION              -->
-    <!-- ══════════════════════════════════════ -->
-    <section id="stats" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">05</span>
-                <h2 class="section-title">The Dossier</h2>
-                <div class="title-line"></div>
-            </div>
-            <div class="stats-grid">
-                <div class="stat-card reveal">
-                    <i class="fa-solid fa-code stat-icon"></i>
-                    <div class="stat-value" id="statCodingTime">—</div>
-                    <div class="stat-label">Hours in the Shadows</div>
-                </div>
-                <div class="stat-card reveal">
-                    <i class="fa-solid fa-clock stat-icon"></i>
-                    <div class="stat-value" id="statDailyAvg">—</div>
-                    <div class="stat-label">Daily Hustle</div>
-                </div>
-                <div class="stat-card reveal">
-                    <i class="fa-brands fa-github stat-icon"></i>
-                    <div class="stat-value" id="statRepos">—</div>
-                    <div class="stat-label">Completed Contracts</div>
-                </div>
-                <div class="stat-card reveal">
-                    <i class="fa-solid fa-star stat-icon"></i>
-                    <div class="stat-value" id="statStars">—</div>
-                    <div class="stat-label">Street Cred</div>
-                </div>
-                <div class="stat-card reveal">
-                    <i class="fa-solid fa-users stat-icon"></i>
-                    <div class="stat-value" id="statFollowers">—</div>
-                    <div class="stat-label">Informants</div>
-                </div>
-                <div class="stat-card reveal">
-                    <i class="fa-solid fa-calendar-days stat-icon"></i>
-                    <div class="stat-value" id="statYears">—</div>
-                    <div class="stat-label">Years Active</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════ -->
-    <!--           CONTACT SECTION             -->
-    <!-- ══════════════════════════════════════ -->
-    <section id="contact" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">06</span>
-                <h2 class="section-title">Last Word</h2>
-                <div class="title-line"></div>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-form-wrap reveal">
-                    <p class="contact-intro">I'm gonna make you an offer you can't refuse. Leave your message — and
-                        consider it handled.</p>
-                    <form id="contactForm" class="contact-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <input type="text" name="user_name" id="userName" required placeholder=" ">
-                                <label for="userName">Name</label>
-                            </div>
-                            <div class="form-group">
-                                <input type="email" name="user_email" id="userEmail" required placeholder=" ">
-                                <label for="userEmail">Email</label>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" name="subject" id="subject" required placeholder=" ">
-                            <label for="subject">Subject</label>
-                        </div>
-                        <div class="form-group">
-                            <textarea name="message" id="message" rows="5" required placeholder=" "></textarea>
-                            <label for="message">Message</label>
-                        </div>
-                        <button type="submit" class="submit-btn" id="submitBtn">
-                            <span class="btn-text">Send</span>
-                            <span class="btn-icon"><i class="fa-solid fa-paper-plane"></i></span>
-                        </button>
-                    </form>
-                </div>
-                <div class="contact-info reveal">
-                    <div class="contact-card">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <div>
-                            <h4>Location</h4>
-                            <p>Istanbul, Kartal, Turkey</p>
-                        </div>
-                    </div>
-                    <div class="contact-card">
-                        <i class="fa-solid fa-envelope"></i>
-                        <div>
-                            <h4>Email</h4>
-                            <p>kubilaybaltaoglu@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-card">
-                        <i class="fa-solid fa-phone"></i>
-                        <div>
-                            <h4>Phone</h4>
-                            <p>+90 505 061 75 99</p>
-                        </div>
-                    </div>
-                    <div class="contact-social">
-                        <a href="https://github.com/PnterNN" target="_blank" rel="noreferrer"><i
-                                class="fa-brands fa-github"></i></a>
-                        <a href="https://twitter.com/PntherNN" target="_blank" rel="noreferrer"><i
-                                class="fa-brands fa-x-twitter"></i></a>
-                        <a href="https://www.linkedin.com/in/kubilay-baltao%C4%9Flu-a16a40276/" target="_blank"
-                            rel="noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="https://medium.com/@kubilaybaltaoglu" target="_blank" rel="noreferrer"><i
-                                class="fa-brands fa-medium"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════ FOOTER ══════════ -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-line"></div>
-            <p>&copy; 2024 Kubilay Baltaoğlu. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- ══════════ TOAST ══════════ -->
-    <div id="toast" class="toast" role="alert"></div>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="js/cinematics.js"></script>
-    <script src="js/smoke.js"></script>
-    <script src="js/main.js"></script>
+  </main>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Kubilay Baltaoğlu</span>
+    <a href="#top"><span data-en="Back to top">Başa dön</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
 </body>
-
 </html>
